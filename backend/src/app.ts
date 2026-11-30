@@ -38,6 +38,7 @@ app.get('/api/v1/health', (_req, res) => {
   const dbConnected=mongoose.connection.readyState===1;
     //send JSON response with status ok and current timestamp in ISO format to indicate the server is running and healthy to whoever requested the endpoint.
   //makes JSON object from JavaScript object and sends it as response to whoever requested the endpoint.
+  //200 means everything is okay,503 means service unavailable
   res.status(dbConnected?200:503).json({
     status: dbConnected?'ok':'degraded',
     database: dbConnected?'connected':'disconected',

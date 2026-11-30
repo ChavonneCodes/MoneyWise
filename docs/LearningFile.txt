@@ -68,3 +68,10 @@ Design:
 server.ts -> connectDatabase() (config/db.ts)-> MongoDB Atlas
 app.ts heath route reads mongoose.connection state
 
+Deliverables:
+A  working Atlas cluster and database user
+Completed:
+MongoDB connected appears on startup. Health endpoint shows database connected, wrong password
+makes the server exit with a clear error, Missing MongoDB URI gives a clear error
+
+
