@@ -43,3 +43,28 @@ WHAT HAPPENS WHEN SOMETHING  GOES WRONG
 -AppError and errorHandler
 -standard system for creating errors so that errors are created the same
 -If something goes wrong because the user made a mistake we can explain the problem. If it is ecause of a programming bug we shouldnt expose technical details to the user for example dataase passwords or internal server  information
+
+
+##Day 2
+Database Setup(MongoD Atlas + Mongoose)
+Objective: Create a cloud database aand connect my Express server to it. The server should 
+refuse to start if the database is unreachable, and the health endpoint should report the database status.
+
+Concepts: 
+
+Relational vs document databases. In a SQL dataase, data lives in tables with
+fixed columns, and rows link through foreign keys. MongoDB stores documents (JSON-like objects)
+in collections. A collection is roughly a table and a document is roughly a row, but documents in 
+a collection can differ in shape and nothing enforces a schema at the  database level.
+
+Mongoose adds that structure back. You define schemas(field types,required  fields,validation) in code, and Mongoose enforces
+them before saving. We start using schemas on Day 4. Today is only about the connection.
+
+MongoDB Atlas: MongoDB's hosted cloud service. It has a free tier so there's nothing to install in WSL.
+
+Fail fast: If the database is down, the server that starts anyway will answer requests with confusing errors. Its better to crash at startup with a clear message.
+
+Design:
+server.ts -> connectDatabase() (config/db.ts)-> MongoDB Atlas
+app.ts heath route reads mongoose.connection state
+
