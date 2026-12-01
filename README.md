@@ -6,3 +6,6 @@ Days 2-5 skipped/lightweight by decision
 Next task: Day 7 + Day 10 combined: Angular setup, then call GET /api/v1/health from Angular
 Open item: check which node npm, and if it points to /mnt/c/..., install native Node in WSL with nvm before installing Angular
 Reminder: pin TypeScript to 5 in the backend
+
+cd ~/MoneyWise
+code .
