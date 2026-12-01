@@ -1,0 +1,21 @@
+<!--Main content which is MoneyWise API connection check-->
+<main class="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl shadow p-6 w-full max-w-md">
+    <h1 class="text-2xl font-bold text-slate-800">MoneyWise</h1>
+    <p class="text-slate-500 mb-4">API connection check</p>
+
+    <!--only display this if the signal of error or the HealthResponse has a value-->
+    @if (result(); as r){
+      <p class="text-green-600">API: {{r.status}}</p>
+      <p class="text-green-600">Database: {{r.database}}</p>
+    }
+    @else if (error(); as e){
+      <p class="text-red-600">{{e.code}}:{{e.message}}</p>
+    }
+    @else{
+      <p class="text-slate-400">Checking...</p>
+    }
+  </div>
+</main>
+
+<router-outlet/>

@@ -1,6 +1,6 @@
 DAY 1
--I built the structure that everything will run on. The building without anything inside of it such as login,udgets, transactions, etc.
--Built the beginnings of the backend server. Structure to receive messages and respod
+-I built the structure that everything will run on. The building without anything inside of it such as login,budgets, transactions, etc.
+-Built the beginnings of the backend server. Structure to receive messages and respond
 -How it will work:
 Angular(Frontend) is what the user sees and interacts with. The frontend will send requests and receive responses from the Backend done in Express. The backend processes requests and handles application knowledge. The backend reads and saves information from the database. The database stores users,transactions,budgets, etc.
 -We have installed:
@@ -74,4 +74,34 @@ Completed:
 MongoDB connected appears on startup. Health endpoint shows database connected, wrong password
 makes the server exit with a clear error, Missing MongoDB URI gives a clear error
 
+##Day 3
+Objective: Create the Angular app with routing, Tailwid and environment config. Then call
+GET /api/v1/health from the browser and show "API:ok, database: connected" on screen.
+This proves that  Angular, Express and MongoDB work together.
 
+Concepts:
+SPA(single-page application):Angular loads once in the browser and swwaps screens in and out.
+It talks to my API for data, which is why the API returns JSON not web packages
+
+Component: a piece of  UI made of a Typecript class, an HTML template and CSS. 
+My whole app is a tree of components
+
+Service and dependency injection(DI): a service is a class holding logic that isnt UI(like calling the API).
+You dont create  it yourself. You ask angular for it with inject(...),and Angular suppliess one shared
+instanced.DI is a useful architectural pattern but not one of the 23 GoF patterns
+
+HttpClient and Observables: HttpClient makes HTTP requests and returns an observable, a stream that delivers
+the  response later.Nothing happens until you subscribe to it.
+
+Signals: Angular's modern way to hold state that the template reacts to. When a signal's value changes, the screen updates.
+
+Environment files: the API addresss differs between my laptop and production. It lives in one config file, not
+scattered through the code
+
+CORS: browsers block a page from calling  a different origin(protocol+host+port). Angular at localhost:4200 calling Express at 
+localhost:3000 is cross-origin, so Express must explicitly allow it. That is what cors({origin:env.clientUrl}) i app.ts does.
+
+Interceptor: a function that sees every HTTP rquest/response. We'll use one so all 
+API errors are handled in a single place, mirroring backend's central error hande
+
+Design:  BROWSER(localhost:4200) app component->HealthService->HttpClient->errorInterceptor(normalise errors)->Express API(localhost:3000/api/v1/health)->MongoDB
