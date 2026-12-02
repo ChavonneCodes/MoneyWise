@@ -75,7 +75,7 @@ MongoDB connected appears on startup. Health endpoint shows database connected, 
 makes the server exit with a clear error, Missing MongoDB URI gives a clear error
 
 ##Day 3
-Objective: Create the Angular app with routing, Tailwid and environment config. Then call
+Objective: Create the Angular app with routing, Tailwind and environment config. Then call
 GET /api/v1/health from the browser and show "API:ok, database: connected" on screen.
 This proves that  Angular, Express and MongoDB work together.
 

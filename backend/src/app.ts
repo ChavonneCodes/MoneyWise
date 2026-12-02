@@ -33,6 +33,7 @@ app.use(cors({ origin: env.clientUrl }));
 app.use(express.json());
 
 //API ENDPOINT
+//if a get  request for this url comes do the following
 app.get('/api/v1/health', (_req, res) => {
   //0 is disconnected,1 connected, 3 disconnecting
   const dbConnected=mongoose.connection.readyState===1;
