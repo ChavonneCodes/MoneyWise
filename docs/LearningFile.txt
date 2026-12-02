@@ -105,3 +105,43 @@ Interceptor: a function that sees every HTTP rquest/response. We'll use one so a
 API errors are handled in a single place, mirroring backend's central error hande
 
 Design:  BROWSER(localhost:4200) app component->HealthService->HttpClient->errorInterceptor(normalise errors)->Express API(localhost:3000/api/v1/health)->MongoDB
+
+
+
+##Day 4
+Objective:
+Design the users collectionection, build it as a Mongoose model with validation, and set up the password-hashing strategy. Today is about the model
+only.
+
+Concepts:
+
+Schema vs model: 
+Schema describes the shape of the document: fields, types, rules
+model: built from a schema and is what you use to talk to the database (User.create(...))
+
+Validation happens in layers. Mongooose validation is the last line of defence at the  database layer. Later, the API
+will also validate requests at the edge. We want both because a bug in one layer should not corrupt my data
+
+Unique indexes:
+unique:true. Prevents two users with the same email. Two requests arriving at the same moment can both pass an "is this email taken?" check so only the database can guarantee uniqueness.
+
+Hashing is not encryption:
+Encryption: is reversible so anyone with the key can recover the original.
+A hash: is one way. You cant turn it back into the password. To check a login you hash what the user typed and compare it to the stored hash
+bcrypt: is designed for passwords. Deliberately slow so guessing millions of passwords is expensive for an attacker and it adds a random salt to each password so that two users with the same password get different hashes and precomputed rainbow tables are useless
+Cost factor: how much work each hash takes. 12 is a good modern default, and each +1 doubles the time
+
+Why never store plain-text passwords: If your database leaks every user's password leaks, and people reuse passwords across sites.  A  leaked bcrypt is far harder to exploit
+Password hash must never leave the server: hash must not be returned by default queries  and must be removed from JSON.
+
+Design:
+_id ObjectID, auto, Primary key, created by MongoDB
+name, String,  required trimmed 1-80 chars,Shown in the UI
+email, String, required unique lowercase trimmed valid format,Login Identity
+passwordHash, String, required select:false, bcrypt hash only never the password
+createdAt, Date, auto, Mongoose timestamps option
+updatedAt, Date auto, Monggoose timestamps option
+
+email is owercase so Chav@x.com and chav@x.com cant be two accounts
+Plain passwords never reach the model. The service layer hashes dfirst, then saves. The model stores whatever hash its given and checks thatone exists
+Every other collection will hold a userId pointing back to users._id.

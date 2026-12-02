@@ -18,7 +18,9 @@ when it checks and converts it into JavaScript */
     //dont spend time checking type definitions of other packages for faster compilation and avoid certain errors originaing from dependencies
     "skipLibCheck": true,
     //ensures file names are referenced using consistent capitalization. Consistency on Windows and Linux servers
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+
+    "types": ["node","jest"]
   },
   //which files to look at when compiling
   "include": ["src"]
