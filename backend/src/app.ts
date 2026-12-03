@@ -16,13 +16,14 @@ import { notFound } from './middleware/notFound';
 //centrally handles errors and sends responses
 import { errorHandler } from './middleware/errorHandler';
 import mongoose  from 'mongoose';
+import {authRouter} from './modules/authentication/auth.routes';
 
 //create Express application
 export const app = express();
 
 //register middleware
 //inspect or modify a request,perform some operation, pass control onwards or send a response
-//helmet() creates its middleware and app,use() registers that middleware with Express
+//helmet() creates its middleware and app.use() registers that middleware with Express
 app.use(helmet());
 //allow requests from the frontend origin specified in env.clientUrl
 //without it browser can block Angular requests from accessing our backend responses because they come from different  origins
@@ -47,6 +48,8 @@ app.get('/api/v1/health', (_req, res) => {
   })
 });
 
+//connects  authRouter to the app. ROuter matches  registration endpoint. registration controller is  called only when a matching POST request is received and passes validation
+app.use('/api/v1/auth',authRouter);
 //comes after routes so that if a request doesnt match any route, it will be handled by notFound middleware and then errorHandler middleware.
 app.use(notFound);
 app.use(errorHandler);
