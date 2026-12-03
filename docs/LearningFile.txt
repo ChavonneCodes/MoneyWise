@@ -145,3 +145,52 @@ updatedAt, Date auto, Monggoose timestamps option
 email is owercase so Chav@x.com and chav@x.com cant be two accounts
 Plain passwords never reach the model. The service layer hashes dfirst, then saves. The model stores whatever hash its given and checks thatone exists
 Every other collection will hold a userId pointing back to users._id.
+
+Deliverables:
+User model with validation, unique email index and hidden passwordHash
+hashPassword and verifyPassword helpers
+Jest configured, with passing tests for both
+docs/database.md with the users data dictionary
+Merged to main
+
+##Day 5 Registration endpoint
+
+Objective:
+Build POST /api/v1/auth/register: validate the input, hash the password, save the user, and return consistent  success and error responses. No token yet, because login comes on Day 4
+
+Concepts:
+
+Layers, each with one job:
+Route: maps verb + path to a handler
+Validation middleware: rejects bad input before any logic runs
+Controller: HTTP only(read the request, send the response)
+Service: business rules(hash,save, handle duplicates).It never touches req or res
+Model: the database
+
+Validation at the edge:
+Mongoose rules are the last line of defence. Today's validation is the first and it gives clear field-level errors
+
+Never trust the client:
+Angular will validate too, but only for user experience. Anyone can call the API with curl and skip the frontend entirely
+
+Dupliacte emails: dont check first, handle the error. Find the email then create has a race condition:  two simultaneous requests can both pass the check.
+Instead try to create the user and let the unique index reject the secoond. MongoDb reports that as error code 11000, and the service translates it into 409 EMAIL_TAKEN
+
+Password limits: bcrypt only uses the first 72 bytes of its input so we cap passwords at 72 characters. A minimum length of 8 with at least one letter and one number is a reasonable baseline.
+
+Status codes: 201 Created for success, 400 for invalid input, 409 for conflict
+
+Design:
+POST  auth/register
+->validateBody(registerSchema) 409 VALIDATION_ERROR
+->register controller  201{user}
+->registerUser service 409 EMAIL_TAKEN
+->hashPassword ->User.create
+
+Deliverables:
+Working  POST /api/v1/auth/register
+Reusable validateBody middleware and asyncHandler
+Supertest tests against a separate test database
+docs/api.md started
+
+
